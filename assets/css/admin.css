@@ -1,0 +1,746 @@
+/* Bangweulu Awards Admin Styles */
+
+/* General Admin Styles */
+.bangweulu-admin-section {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.bangweulu-admin-section h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Statistics Grid */
+.bangweulu-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 2em;
+    margin: 0 0 10px 0;
+    color: #23282d;
+}
+
+.stat-box.pending h3 { color: #f56e28; }
+.stat-box.approved h3 { color: #46b450; }
+.stat-box.rejected h3 { color: #dc3232; }
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-pending { background: #f56e28; color: white; }
+.status-approved { background: #46b450; color: white; }
+.status-rejected { background: #dc3232; color: white; }
+
+/* Drag and Drop Styles */
+.drag-handle {
+    cursor: move;
+    text-align: center;
+    color: #666;
+    padding: 8px;
+}
+
+.drag-handle:hover {
+    color: #0073aa;
+}
+
+.sponsor-row.ui-sortable-helper {
+    background: #f0f8ff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.sponsor-row.ui-sortable-placeholder {
+    background: #e8f4f8;
+    border: 2px dashed #0073aa;
+    visibility: visible !important;
+    height: 50px;
+}
+
+.sponsor-row.ui-sortable-placeholder td {
+    border: none;
+}
+
+/* Toggle Switch Styles */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: #46b450;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+/* Sponsorship Level Badges */
+.sponsorship-level-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.level-title-sponsor { background: #8e44ad; color: white; }
+.level-platinum-sponsor { background: #95a5a6; color: white; }
+.level-gold-sponsor { background: #f39c12; color: white; }
+.level-silver-sponsor { background: #bdc3c7; color: #2c3e50; }
+.level-bronze-sponsor { background: #d35400; color: white; }
+.level-category-sponsor { background: #3498db; color: white; }
+.level-media-partner { background: #e74c3c; color: white; }
+.level-none, .level-general { background: #ecf0f1; color: #2c3e50; }
+
+/* Row Actions */
+.row-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.row-actions .button {
+    padding: 4px 8px;
+    min-height: auto;
+    display: inline-flex;
+    align-items: center;
+}
+
+.row-actions .button .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Modal Styles */
+#inquiry-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 9999;
+    min-width: 400px;
+    max-width: 90vw;
+}
+
+#inquiry-modal h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+}
+
+/* Media Library Integration */
+#logo_preview {
+    margin-top: 10px;
+}
+
+#logo_preview img {
+    max-width: 150px;
+    max-height: 100px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    background: #f9f9f9;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Sponsor Form Enhancements */
+.bangweulu-sponsor-form .form-table th {
+    width: 150px;
+    padding: 15px 10px 15px 0;
+}
+
+.bangweulu-sponsor-form .form-table td {
+    padding: 15px 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .bangweulu-stats-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .row-actions {
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .row-actions .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    #inquiry-modal {
+        width: 95vw;
+        max-width: none;
+    }
+}
+
+/* Table Enhancements */
+.wp-list-table .column-drag {
+    width: 50px;
+}
+
+.wp-list-table .column-logo {
+    width: 80px;
+}
+
+.wp-list-table .column-order {
+    width: 60px;
+    text-align: center;
+}
+
+.wp-list-table .column-status {
+    width: 80px;
+    text-align: center;
+}
+
+.wp-list-table .column-actions {
+    width: 150px;
+}
+
+/* Notice Enhancements */
+.notice.bangweulu-notice {
+    border-left-width: 4px;
+    padding: 12px;
+}
+
+.notice.bangweulu-notice.notice-success {
+    border-left-color: #46b450;
+}
+
+.notice.bangweulu-notice.notice-error {
+    border-left-color: #dc3232;
+}
+
+.notice.bangweulu-notice.notice-info {
+    border-left-color: #0073aa;
+}
+
+/* Form Field Enhancements */
+.bangweulu-field-group {
+    margin-bottom: 20px;
+}
+
+.bangweulu-field-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.bangweulu-field-group .description {
+    font-style: italic;
+    color: #666;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Button Enhancements */
+.button.button-hero {
+    padding: 12px 24px;
+    font-size: 16px;
+    height: auto;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.button-group .button {
+    margin: 0;
+}
+
+/* Enhanced Confirmation Dialogs */
+.bangweulu-confirm-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 1px solid #ccd0d4;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10000;
+    min-width: 400px;
+    max-width: 90vw;
+}
+
+.bangweulu-confirm-dialog h3 {
+    margin: 0 0 15px 0;
+    color: #23282d;
+    font-size: 18px;
+}
+
+.bangweulu-confirm-dialog p {
+    margin: 0 0 20px 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+.bangweulu-confirm-dialog .dialog-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.bangweulu-confirm-dialog .button-primary {
+    background: #dc3232;
+    border-color: #dc3232;
+}
+
+.bangweulu-confirm-dialog .button-primary:hover {
+    background: #c62d2d;
+    border-color: #c62d2d;
+}
+
+/* Enhanced Form Styling */
+.bangweulu-enhanced-form {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.bangweulu-enhanced-form .form-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.bangweulu-enhanced-form .form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.bangweulu-enhanced-form .form-section h3 {
+    margin: 0 0 15px 0;
+    color: #23282d;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bangweulu-enhanced-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.bangweulu-enhanced-form .form-row.full-width {
+    grid-template-columns: 1fr;
+}
+
+.bangweulu-enhanced-form .form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.bangweulu-enhanced-form .form-field label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #23282d;
+}
+
+.bangweulu-enhanced-form .form-field input,
+.bangweulu-enhanced-form .form-field select,
+.bangweulu-enhanced-form .form-field textarea {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.bangweulu-enhanced-form .form-field input:focus,
+.bangweulu-enhanced-form .form-field select:focus,
+.bangweulu-enhanced-form .form-field textarea:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+    outline: none;
+}
+
+.bangweulu-enhanced-form .form-field .description {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.bangweulu-enhanced-form .form-field.error input,
+.bangweulu-enhanced-form .form-field.error select,
+.bangweulu-enhanced-form .form-field.error textarea {
+    border-color: #dc3232;
+}
+
+.bangweulu-enhanced-form .form-field .error-message {
+    color: #dc3232;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Advanced Table Styling */
+.bangweulu-enhanced-table {
+    background: white;
+    border: 1px solid #ccd0d4;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.bangweulu-enhanced-table .wp-list-table {
+    border: none;
+    box-shadow: none;
+}
+
+.bangweulu-enhanced-table .wp-list-table thead th {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+    padding: 15px 12px;
+}
+
+.bangweulu-enhanced-table .wp-list-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.bangweulu-enhanced-table .wp-list-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.bangweulu-enhanced-table .wp-list-table tbody td {
+    padding: 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eee;
+}
+
+/* Progress Indicators */
+.bangweulu-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.bangweulu-progress-bar .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0073aa, #005a87);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Tooltip System */
+.bangweulu-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+}
+
+.bangweulu-tooltip .tooltip-content {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.bangweulu-tooltip .tooltip-content::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #333;
+}
+
+.bangweulu-tooltip:hover .tooltip-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Enhanced Drag and Drop */
+.bangweulu-sortable-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bangweulu-sortable-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: move;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.bangweulu-sortable-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+.bangweulu-sortable-item.ui-sortable-helper {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transform: rotate(2deg);
+}
+
+.bangweulu-sortable-item.ui-sortable-placeholder {
+    background: #f0f8ff;
+    border: 2px dashed #0073aa;
+    height: 60px;
+}
+
+.bangweulu-sortable-item .drag-handle {
+    color: #666;
+    font-size: 18px;
+    cursor: move;
+}
+
+.bangweulu-sortable-item .drag-handle:hover {
+    color: #0073aa;
+}
+
+/* Status Indicators */
+.bangweulu-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bangweulu-status-indicator.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.bangweulu-status-indicator.status-inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.bangweulu-status-indicator.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.bangweulu-status-indicator .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Animation Enhancements */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bangweulu-animate-in {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.bangweulu-slide-in {
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 1024px) {
+    .bangweulu-enhanced-form .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .bangweulu-confirm-dialog {
+        min-width: 300px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bangweulu-stats-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .row-actions {
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .row-actions .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .bangweulu-enhanced-table .wp-list-table thead th,
+    .bangweulu-enhanced-table .wp-list-table tbody td {
+        padding: 8px;
+        font-size: 13px;
+    }
+    
+    .bangweulu-sortable-item {
+        padding: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Dark Mode Support (for future WordPress versions) */
+@media (prefers-color-scheme: dark) {
+    .bangweulu-enhanced-form {
+        background: #1e1e1e;
+        border-color: #3c3c3c;
+        color: #e0e0e0;
+    }
+    
+    .bangweulu-enhanced-form .form-field input,
+    .bangweulu-enhanced-form .form-field select,
+    .bangweulu-enhanced-form .form-field textarea {
+        background: #2d2d2d;
+        border-color: #3c3c3c;
+        color: #e0e0e0;
+    }
+    
+    .bangweulu-confirm-dialog {
+        background: #1e1e1e;
+        border-color: #3c3c3c;
+        color: #e0e0e0;
+    }
+}
